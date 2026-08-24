@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-bg: oklch(96% 0.012 70);
+  --color-surface: oklch(99% 0.006 70);
+
+  --color-border: oklch(88% 0.02 70);
+  --color-border-strong: oklch(87% 0.02 70);
+  --color-border-soft: oklch(85% 0.02 70);
+  --color-border-button: oklch(80% 0.02 70);
+
+  --color-accent: oklch(62% 0.15 35);
+  --color-accent-hover: oklch(55% 0.15 35);
+  --color-accent-border: oklch(75% 0.08 35);
+  --color-accent-soft: oklch(93% 0.02 45);
+  --color-on-accent: oklch(98% 0.005 70);
+
+  --color-fg: oklch(22% 0.02 60);
+  --color-body: oklch(30% 0.02 60);
+  --color-body-2: oklch(32% 0.02 60);
+  --color-secondary: oklch(35% 0.02 60);
+  --color-tertiary: oklch(38% 0.02 60);
+  --color-muted: oklch(45% 0.02 60);
+  --color-footer: oklch(50% 0.02 60);
+}
+
+.dark {
+  --color-bg: oklch(20% 0.014 65);
+  --color-surface: oklch(25% 0.016 65);
+
+  --color-border: oklch(33% 0.02 65);
+  --color-border-strong: oklch(35% 0.02 65);
+  --color-border-soft: oklch(31% 0.02 65);
+  --color-border-button: oklch(40% 0.02 65);
+
+  --color-accent: oklch(72% 0.16 40);
+  --color-accent-hover: oklch(78% 0.16 40);
+  --color-accent-border: oklch(48% 0.11 40);
+  --color-accent-soft: oklch(30% 0.045 45);
+  --color-on-accent: oklch(16% 0.015 60);
+
+  --color-fg: oklch(95% 0.01 70);
+  --color-body: oklch(87% 0.012 70);
+  --color-body-2: oklch(84% 0.012 70);
+  --color-secondary: oklch(80% 0.012 70);
+  --color-tertiary: oklch(76% 0.012 70);
+  --color-muted: oklch(66% 0.016 65);
+  --color-footer: oklch(60% 0.016 65);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
