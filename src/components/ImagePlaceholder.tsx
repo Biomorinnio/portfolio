@@ -16,7 +16,7 @@ export default function ImagePlaceholder({ shape, caption, imageId, className, p
 
   return (
     <img
-      src={`/images/${imageId}.${CANDIDATE_EXTENSIONS[attempt]}`}
+      src={`${import.meta.env.BASE_URL}images/${imageId}.${CANDIDATE_EXTENSIONS[attempt]}`}
       alt={caption}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
